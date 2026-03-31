@@ -1,0 +1,74 @@
+---
+title: "Platform Settings"
+description: "Global configuration options for the Captiv8 platform, including feature toggles, financial parameters, and branding."
+---
+
+The settings page is at `/admin/settings`. All values are stored as key-value rows in the `site_settings` table and read by the platform at runtime. Changes are saved by clicking **Commit Changes** at the top of the page.
+
+If a setting key is missing from the database, the field displays a **Provision** button that inserts the row with a default value.
+
+## Site status toggles
+
+These are boolean flags (`true` / `false`) that control platform-wide feature availability.
+
+| Setting key | Label | Effect |
+|---|---|---|
+| `maintenance_mode` | Maintenance Mode | Locks the platform for all non-admin users |
+| `new_registrations_enabled` | New Registrations | Controls whether new accounts can be created |
+| `deposits_enabled` | System Deposits | Enables or disables the deposit flow for all users |
+| `withdrawals_enabled` | System Withdrawals | Enables or disables withdrawal requests for all users |
+
+Each toggle renders as a switch. Click to flip the value, then click **Commit Changes** to persist.
+
+<Warning>
+  Enabling `maintenance_mode` immediately prevents all non-admin users from accessing the platform. Disable it when maintenance is complete to restore access.
+</Warning>
+
+## Localization and finance
+
+| Setting key | Description |
+|---|---|
+| `default_language` | Platform default language (e.g. `en`, `zh`, `ar`) |
+| `default_currency` | Display currency code (e.g. `USD`, `EUR`, `GHC`) |
+
+## Visual identity (branding)
+
+| Setting key | Description |
+|---|---|
+| `site_name` | The headline platform name shown in the UI |
+| `primary_color` | Primary brand color as a hex value (color picker + text input) |
+| `support_link` | Support Telegram handle or URL shown to users |
+
+## Financial parameters
+
+These values control transaction limits, referral payouts, and the platform's receiving wallet addresses.
+
+| Setting key | Description |
+|---|---|
+| `min_withdrawal` | Minimum amount (USD) a user can request to withdraw |
+| `min_deposit` | Minimum amount (USD) a user can deposit |
+| `referral_commission_l1` | Level-1 referral commission percentage |
+| `referral_commission_l2` | Level-2 referral commission percentage |
+| `referral_commission_l3` | Level-3 referral commission percentage |
+| `wallet_trc20` | Platform TRC20 (USDT) deposit wallet address |
+| `wallet_erc20` | Platform ERC20 / ETH deposit wallet address |
+| `wallet_bep20` | Platform BEP20 / USDC deposit wallet address |
+| `wallet_btc` | Platform BTC deposit wallet address |
+| `currency_symbol` | Symbol used in UI balance displays (e.g. `$`) |
+
+## Operational hub
+
+| Setting key | Description |
+|---|---|
+| `whatsapp_link` | Priority WhatsApp support link (`https://wa.me/...`) |
+| `support_email` | Support email address |
+| `platform_name` | Company legal name shown on certificates and official documents |
+| `platform_address` | Company address shown on certificates and official documents |
+
+## Saving changes
+
+All settings on the page are saved together when you click **Commit Changes**. Each key-value pair is written to the `site_settings` table in the database.
+
+<Note>
+  Changes to financial parameters like `min_withdrawal` and referral commission rates take effect immediately for all new transactions. Existing pending transactions are not retroactively affected.
+</Note>

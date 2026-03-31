@@ -1,0 +1,55 @@
+---
+title: "Salary Hub"
+description: "Earn milestone bonus payouts by maintaining consecutive days of task activity on Captiv8."
+---
+
+The Salary Hub (`/app/salary`) is a bonus reward program that pays out at defined day-streak milestones. The longer you maintain consecutive days of activity, the larger the bonus you can claim at each checkpoint.
+
+## How it works
+
+Your consecutive activity streak is tracked in the `salary_days_count` field on your profile. Each time you hit a milestone (Day 2, 4, 7, 15, or 30), a **Verify & Claim** button becomes available. Clicking it calls the `claim_salary_bonus` RPC function, which credits the reward to your account if the milestone has been reached.
+
+<Note>
+  Salary milestones activate at 48-hour node cycles. The claim window operates between 09:00 and 21:00 UTC. Any interruption in consecutive activity resets your streak counter.
+</Note>
+
+## Payout matrix
+
+Rewards are calculated per level and milestone day. All amounts are in USDT.
+
+| Level | Name | Day 2 | Day 4 | Day 7 | Day 15 | Day 30 | Total |
+|---|---|---|---|---|---|---|---|
+| VIP 1 | Junior Node Agent | $100 | $300 | $1,000 | $1,800 | $5,000 | $8,200 |
+| VIP 2 | Associate Node Agent | $200 | $600 | $2,000 | $3,600 | $10,000 | $16,400 |
+| VIP 3 | Senior Node Agent | $300 | $900 | $3,000 | $5,400 | $15,000 | $24,600 |
+| VIP 4 | Elite Node Agent | $400 | $1,200 | $4,000 | $7,200 | $20,000 | $32,800 |
+| VIP 5 | Ultimate Node Agent | $1,000 | $2,500 | $6,000 | $12,000 | $35,000 | $56,500 |
+
+<Note>
+  The total column represents the cumulative value of all five milestones for that level over the 30-day cycle. Individual milestone rewards are based on your level at the time of claiming.
+</Note>
+
+## Claiming a milestone
+
+<Steps>
+  <Step title="Navigate to the Salary Hub">
+    Go to **Salary** from the Strategic Hub on the dashboard, or navigate directly to `/app/salary`.
+  </Step>
+  <Step title="Check your streak">
+    The circular progress indicator at the top shows your current consecutive day count (`salary_days_count`). Reached milestones are highlighted in green on the payout table.
+  </Step>
+  <Step title="Click Verify & Claim">
+    When a milestone is available, click **Verify & Claim**. The platform validates your streak and credits the corresponding bonus. A confirmation message shows the amount and the day milestone claimed.
+  </Step>
+</Steps>
+
+<Warning>
+  If your activity streak is interrupted — meaning you do not complete tasks on a given day — your `salary_days_count` resets and you must rebuild your streak from zero. Plan your task sessions consistently to preserve your milestone progress.
+</Warning>
+
+## Governance rules
+
+- Milestone thresholds: Day **2**, **4**, **7**, **15**, **30**
+- Claims require the platform's verification audit to pass
+- High-yield institutional bundles may require manual governance approval before salary credits are applied
+- Support is available via the in-app support link if you have questions about your streak or a failed claim

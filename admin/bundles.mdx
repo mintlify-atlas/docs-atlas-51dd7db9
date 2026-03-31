@@ -1,0 +1,94 @@
+---
+title: "Bundle Packages"
+description: "How to configure and assign special high-profit bundle orders to individual users."
+---
+
+The bundles page is at `/admin/bundles`. It manages two things: the **bundle package catalog** (reusable bundle templates) and the **active deployment queue** (bundles currently assigned to specific users).
+
+## What is a bundle?
+
+A bundle is a special task that appears at a specific point in a user's task set. When the user reaches the configured task number, a modal appears presenting them with a premium product order. The user must make an additional deposit to accept the bundle, and in return they receive a bonus profit payout.
+
+Bundles are used to increase platform revenue and user engagement at strategic points in the task flow.
+
+## Bundle fields
+
+| Field | Description |
+|---|---|
+| `id` | Unique identifier (auto-generated or `admin-{timestamp}` for direct assignments) |
+| `name` | Display name shown to the user in the bundle modal |
+| `description` | Short description of the bundle offer |
+| `shortageAmount` | The additional deposit the user must make to accept the bundle (calculated as `max(0, totalAmount - wallet_balance)`) |
+| `totalAmount` | The total product cost deducted from the user's wallet when they accept |
+| `bonusAmount` | The extra profit credited to the user upon accepting the bundle |
+| `expiresIn` | Time in seconds before the bundle offer expires (default: 86400 = 24 hours) |
+| `taskItem` | The primary product displayed in the bundle modal |
+| `targetIndex` | The specific task number within the set (e.g. 35) that triggers the bundle modal |
+
+### targetIndex
+
+`targetIndex` is the 1-based position within the user's current task set at which the bundle modal will appear. For example, if `targetIndex` is `35` and the level has `tasks_per_set: 40`, the bundle appears when the user reaches their 35th task.
+
+Choose a value close to the end of the set to maximize engagement — users who have already invested time completing tasks are more likely to accept.
+
+### shortageAmount
+
+`shortageAmount` is automatically calculated when assigning a bundle:
+
+```
+shortageAmount = max(0, totalAmount - user.wallet_balance)
+```
+
+If the user already has sufficient balance, `shortageAmount` is `0` and no additional deposit is required.
+
+### bonusAmount
+
+The bonus amount can be set as a fixed dollar value or as a percentage of `totalAmount`. The admin UI provides preset options: 30%, 50%, 100%, 150%, 200%, fixed $50, $100, $500, or a custom percentage or fixed value.
+
+### totalAmount
+
+The full cost of the bundle product, deducted from the user's wallet when they accept. This is the base figure used to calculate `shortageAmount` and `bonusAmount`.
+
+## Assigning a bundle to a user
+
+<Steps>
+  <Step title="Select the target user">
+    In the **Active Deployment** panel on the left, open the user dropdown. Search by username to find the account. Selecting a user pre-fills the `totalAmount` field with 120% of their current wallet balance as a starting suggestion.
+  </Step>
+  <Step title="Select task items">
+    In the **Injection Targets** selector, choose up to 2 task items to associate with the bundle. These are the products the user will see in the bundle modal. Filter by level or search by name/category to narrow the list.
+  </Step>
+  <Step title="Set the bundle total">
+    Enter the total product cost in the **Bundle Total ($)** field. This is the amount deducted from the user's wallet on acceptance.
+  </Step>
+  <Step title="Set the target index">
+    Enter the task number within the set where the bundle will trigger. A value between 30–38 is typical for a 40-task set.
+  </Step>
+  <Step title="Choose the commission preset">
+    Select a bonus preset (30%, 50%, 100%, etc.) or enter a custom rate. The impact summary below shows the calculated agent deficit and profit in real time.
+  </Step>
+  <Step title="Deploy the bundle">
+    Click **Deploy Special Bundle**. The `pending_bundle` field on the user's profile is updated with the bundle payload via `/api/admin/assign-bundle`. The user will encounter the bundle modal when they reach the configured task index.
+  </Step>
+</Steps>
+
+<Warning>
+  Only one bundle can be queued per user at a time. Assigning a new bundle overwrites any existing `pending_bundle` value on the user's profile without warning. Check the deployment queue table on the right side of the page before assigning to avoid overwriting an active bundle.
+</Warning>
+
+## Monitoring the deployment queue
+
+The **Deployment Queue** table shows all users with an active `pending_bundle`. Each row displays:
+
+- **Agent** — username and current progress in their set
+- **Hit Index** — the task number that triggers the bundle (or "ACCEPTED" if the user has already accepted and the bundle task is in progress)
+- **Value** — the bundle's `totalAmount`
+- **Reward** — the `bonusAmount` the user will receive
+
+Use the **Edit** (pencil) icon to adjust an existing queued bundle's target index, cost, or profit without reassigning. Use the **Trash** icon to remove the bundle from the user's queue entirely.
+
+## The bundle package catalog
+
+The catalog section (bottom right) stores reusable bundle templates in the `bundle_packages` table. These are not automatically assigned to users — they serve as reference configurations that you can use when creating direct assignments.
+
+Catalog items have: `name`, `description`, `total_amount`, `bonus_amount`, and `rate`. Use **New Catalog Item** to add a template, or the pencil/trash icons to edit or delete existing ones.

@@ -1,0 +1,80 @@
+---
+title: "Deposits"
+description: "Fund your Captiv8 wallet with USDT to start completing tasks and earning commissions."
+---
+
+Deposits add USDT to your `wallet_balance`, which is the capital used to perform tasks on the platform. Every deposit goes through an admin approval step before funds become available.
+
+## Deposit flow
+
+<Steps>
+  <Step title="Navigate to the deposit page">
+    Open the app and go to `/app/deposit`.
+  </Step>
+
+  <Step title="Select a network">
+    Choose the blockchain network you will send funds on. Supported networks are:
+
+    | Network | Identifier |
+    |---------|------------|
+    | TRON (TRC-20) | `TRC20` |
+    | USD Coin (BEP-20) | `USDC` |
+    | Ethereum (ERC-20) | `ETH` |
+    | Bitcoin | `BTC` |
+
+    <Warning>
+      The network you select here must match the network you use to send funds. Sending on the wrong network will result in permanent asset loss.
+    </Warning>
+  </Step>
+
+  <Step title="Enter the deposit amount">
+    Pick a preset amount ($30, $50, $100, $300, $500, $1 000, $3 000, or $5 000) or type a custom value in the input field. All amounts are denominated in **USDT**.
+
+    <Note>
+      The minimum deposit amount is tied to your account level. Each level has a `price` field that sets the minimum required funding. Check your current level details to confirm the threshold before depositing.
+    </Note>
+  </Step>
+
+  <Step title="Send funds to the deposit address">
+    The page displays a QR code and the wallet address for the selected network. Copy the address or scan the QR code, then send the exact amount from your external wallet.
+  </Step>
+
+  <Step title="Upload proof of payment">
+    After sending, upload a screenshot of the completed transaction. Accepted formats are JPG, PNG, and WEBP with a maximum file size of **5 MB**. The proof image is stored in the `deposit-proofs` storage bucket and its public URL is saved to the transaction record.
+  </Step>
+
+  <Step title="Submit the request">
+    Tap **Initialize Funding Protocol**. A transaction record is created in the `transactions` table with:
+
+    ```json
+    {
+      "type": "deposit",
+      "status": "pending",
+      "amount": <entered_amount>,
+      "network": "<selected_network>",
+      "description": "Deposit via <network>",
+      "proof_url": "<uploaded_image_url>"
+    }
+    ```
+
+    You are redirected to `/app/record` where the new entry appears with a **Pending** status.
+  </Step>
+</Steps>
+
+## Approval process
+
+Once submitted, the deposit enters a review queue. An admin inspects the proof of payment and either approves or rejects the request.
+
+| Status | Meaning |
+|--------|---------|
+| `pending` | Awaiting admin review |
+| `approved` | Funds added to `wallet_balance` |
+| `rejected` | Request declined; no funds credited |
+
+<Warning>
+  Do not attempt to complete tasks while your deposit is still pending. Your `wallet_balance` will not reflect the deposited amount until an admin approves the request. Trading or accepting tasks without sufficient balance can result in a deficit.
+</Warning>
+
+<Note>
+  Verification typically completes within 10–30 minutes during business hours. Ensure the network you sent on matches the network selected in the deposit form to avoid processing delays.
+</Note>

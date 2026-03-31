@@ -1,0 +1,93 @@
+---
+title: "Task Management"
+description: "How to manage the task item pool that users interact with when completing sets."
+---
+
+The task management page is at `/admin/tasks`. It manages the `task_items` table — the catalog of product items that are shown to users one at a time as they complete their daily task sets.
+
+## The TaskItem type
+
+```typescript
+interface TaskItem {
+  id: number;
+  title: string;
+  image_url: string;
+  description: string;
+  category: string;
+  level_id?: number | null;
+  is_active: boolean;
+  created_at: string;
+}
+```
+
+| Field | Description |
+|---|---|
+| `id` | Auto-generated primary key |
+| `title` | Product name shown to the user |
+| `image_url` | URL or path to the product image |
+| `description` | Short product description shown in the task card |
+| `category` | Product category: `electrical`, `furniture`, `gym`, `fashion`, `automotive`, or `general` |
+| `level_id` | The VIP level this item belongs to. Items are only shown to users at the matching level |
+| `is_active` | When `false`, the item is excluded from user task sets |
+
+## Level assignment
+
+Each task item is assigned to a specific VIP level via `level_id`. When a user starts a task set, the system draws items from the pool filtered to their current `level_id`. This means:
+
+- Users only see products appropriate for their tier.
+- Changing a user's level immediately changes which task items they receive on their next set.
+- You should ensure enough active items exist for each level to cover at least `tasks_per_set × sets_per_day` tasks.
+
+<Note>
+  The `image_url` field accepts either an absolute URL (e.g. `https://...`) or a root-relative path served from the `public/` directory (e.g. `/items/premium/product.jpg`). If left blank when creating an item, the system auto-assigns a fallback image from the built-in premium photo paths. Ensure images are hosted reliably — broken image URLs will display a placeholder in the task card.
+</Note>
+
+## Adding a task item
+
+<Steps>
+  <Step title="Click New Product">
+    Press the purple **New Product** button in the filter bar. A creation panel slides open below the controls.
+  </Step>
+  <Step title="Fill in the item details">
+    Enter the title, select a category, assign a VIP tier from the dropdown, and write a description.
+  </Step>
+  <Step title="Set the image URL">
+    Paste an image URL into the field. Use the refresh icon next to the field to auto-assign a fallback image based on the title. A live preview is shown on the right side of the panel.
+  </Step>
+  <Step title="Save the item">
+    Click **Commit to Matrix**. The item is inserted into `task_items` with `is_active: true` and appears in the catalog grid immediately.
+  </Step>
+</Steps>
+
+## Editing an item
+
+Click **Edit** on any item card. An inline edit overlay opens where you can update the title, description, category, level assignment, and image URL. Click **Save** to persist changes directly to `task_items`.
+
+## Enabling and disabling items
+
+Each item card has an eye-toggle button:
+
+- **Eye open (visible)** — item is active and included in user sets
+- **Eye closed (hidden)** — item is inactive; grayed out in the admin view and excluded from user sets
+
+Toggling calls `supabase.from('task_items').update({ is_active: !current })` immediately, with no confirmation step.
+
+## Bulk generation
+
+The admin provides two automated generation tools:
+
+**Auto-Sync all levels** — Deletes all existing task items and regenerates a full catalog across every level, using `tasks_per_set × sets_per_day` items per level. Products are drawn from the platform's internal product pool (`/api/product-pool`), filtered by category per level.
+
+**Deploy Units (per level)** — When a specific level is selected in the filter, a set counter control appears. Use `+`/`−` to choose how many sets to generate for that level, then click **Deploy Units**. You can optionally clear existing items for that level first.
+
+<Warning>
+  The **Auto-Sync** and **Purge** actions permanently delete all task items from the database before regenerating. They cannot be undone.
+</Warning>
+
+## Filtering and searching
+
+Use the controls at the top of the page to narrow the catalog view:
+
+- **Search** — filters by title, level number, or category
+- **VIP Level dropdown** — shows only items for a specific level
+- **Set filter** — when a level is selected, shows items for a specific set within that level (based on `tasks_per_set` from the level config)

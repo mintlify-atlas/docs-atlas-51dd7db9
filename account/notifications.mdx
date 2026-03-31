@@ -1,0 +1,68 @@
+---
+title: "Notifications"
+description: "Understand how Captiv8 delivers system alerts and how to manage your notification preferences."
+---
+
+Captiv8 delivers in-app notifications for account activity, system events, and security updates. Notifications are stored in the `notifications` table and associated with your user ID.
+
+## Accessing the notification center
+
+Navigate to `/app/notifications` (Audit Trail) to view your full notification history. The notification center can also be reached via the bell icon in the main app header.
+
+Each notification entry in the list shows:
+
+- **Title** — A short summary of the event
+- **Message** — Full details of the notification
+- **Timestamp** — Date and time the notification was created
+- **Read status** — Unread notifications are highlighted with a cyan left-border indicator and an "Unread" badge
+
+## Notification types
+
+Notifications have one of four types, each with a distinct visual style:
+
+| Type | Icon | Color | Example use |
+|---|---|---|---|
+| `success` | Shield check | Green | Account verified, task completed, withdrawal approved |
+| `info` | Info circle | Cyan | General platform announcements, account updates |
+| `warning` | Alert circle | Amber | Pending actions, document review reminders |
+| `error` | X mark | Red | Failed transactions, rejected verifications |
+
+## Managing notifications
+
+**Mark a single notification as read** — Tap any unread notification to mark it as read. The `is_read` field on the record is updated to `true` in the `notifications` table.
+
+**Mark all as read** — Tap the check icon in the top-right of the Audit Trail header to mark all unread notifications as read at once.
+
+**Filter unread** — Tap **Filter Unread** to show only notifications where `is_read` is `false`. Tap **Show All** to return to the full list.
+
+**Delete a notification** — Tap the trash icon on any notification row to permanently remove it from your history.
+
+## System-generated notifications
+
+Captiv8 sends automatic notifications for key account events. Examples include:
+
+- **System Activation Successful** — Sent on your first login to confirm that your account node is active.
+- **Verification status changes** — Sent when your identity review is approved or rejected.
+- **Task and commission events** — Sent when tasks are completed and earnings are credited.
+- **Withdrawal status updates** — Sent when a withdrawal request is approved or rejected.
+
+These notifications are created by the platform backend and appear in your notification center without any action required on your part.
+
+## Notifications toggle
+
+The `notifications_enabled` field on your profile controls whether system notifications are delivered to your account. This toggle is managed from the Communication settings at `/app/profile/communication`.
+
+<Note>
+Critical security alerts — such as session access warnings — bypass the `notifications_enabled` toggle and are always delivered to ensure account integrity.
+</Note>
+
+## Communication channels
+
+From `/app/profile/communication` you can configure which channels receive notifications:
+
+| Channel | Description | Default |
+|---|---|---|
+| Push notifications | In-app real-time alerts | Enabled |
+| Email digests | Weekly earning summaries | Enabled |
+| SMS protocol | Security and verification codes | Disabled |
+| Social integration | Mention and tag alerts | Enabled |

@@ -1,0 +1,66 @@
+---
+title: "Admin Overview"
+description: "A guide to the Captiv8 admin panel — who can access it and what each section controls."
+---
+
+The admin panel is available at `/admin` and is restricted to accounts with `role: 'admin'` set on their `Profile` record in the database. Any user without this role is automatically redirected to `/admin/login`.
+
+The sidebar shows a live badge count on **Deposits** and **Withdrawals** whenever there are pending requests that require action.
+
+<Warning>
+  Admin actions — including deposit approvals, withdrawal approvals, balance adjustments, and user deletions — are irreversible. There is no undo. Always verify details before confirming any action.
+</Warning>
+
+## Dashboard metrics
+
+The dashboard at `/admin` displays four real-time stat cards:
+
+| Metric | Source |
+|---|---|
+| Total Users | Count of all `profiles` rows |
+| Today Profit | Sum of `profit` across all profiles |
+| Today Volume | Sum of approved transaction amounts since midnight |
+| Today Tasks | Sum of `completed_tasks_count` across all profiles |
+
+Pending deposit and withdrawal alerts appear as action banners when counts are greater than zero, linking directly to the relevant management pages.
+
+## Admin sections
+
+<CardGroup cols={2}>
+  <Card title="User Management" icon="users" href="/admin/users">
+    View, search, and edit all user accounts. Adjust balances, change levels, reset task sets, and manage account credentials.
+  </Card>
+  <Card title="Deposits" icon="arrow-down-to-line" href="/admin/deposits">
+    Review and approve or reject incoming deposit requests. Approved deposits credit the user's wallet balance.
+  </Card>
+  <Card title="Withdrawals" icon="arrow-up-from-line" href="/admin/withdrawals">
+    Process outgoing payout requests. Verify the destination wallet address and network before approving.
+  </Card>
+  <Card title="Bundles" icon="package" href="/admin/bundles">
+    Assign special high-profit bundle orders to specific users. Configure the trigger task index and bonus amounts.
+  </Card>
+  <Card title="Notify Users" icon="bell" href="/admin/notifications">
+    Broadcast notifications to all users or targeted individuals. Supports success, info, warning, and error types.
+  </Card>
+  <Card title="Level Configuration" icon="layers" href="/admin/levels">
+    Create and edit VIP tier definitions, including activation price, commission rate, tasks per set, and daily set limits.
+  </Card>
+  <Card title="Task Management" icon="grid-3x3" href="/admin/tasks">
+    Manage the task item pool. Add, edit, enable, or disable items. Assign items to specific VIP levels.
+  </Card>
+  <Card title="Platform Settings" icon="settings" href="/admin/settings">
+    Configure global platform options: maintenance mode, registration toggle, financial parameters, branding, and wallet addresses.
+  </Card>
+</CardGroup>
+
+## Access control
+
+The admin layout (`app/admin/layout.tsx`) enforces role-based access on every page render:
+
+```typescript
+if (!user || !profile || profile.role !== 'admin') {
+  router.push('/admin/login');
+}
+```
+
+To grant admin access to a user, update their `role` field in the `profiles` table to `'admin'`.

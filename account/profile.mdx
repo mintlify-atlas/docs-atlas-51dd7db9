@@ -1,0 +1,102 @@
+---
+title: "Profile"
+description: "View and manage your personal identity, verification status, security PIN, and institutional certificate from the Profile page."
+---
+
+The Profile page (Control Center) is your central hub for identity management. Access it from the bottom navigation or by navigating to `/app/profile`.
+
+## Profile fields
+
+The following fields are stored on your profile and can be viewed or updated:
+
+| Field | Description |
+|---|---|
+| `username` | Your unique account handle, set at registration. |
+| `display_name` | The name shown across the app. Editable from the Registry Update modal. |
+| `avatar_url` | Profile photo. Tap your avatar to upload a new image. |
+| `phone_number` | Your contact number. Editable from the Registry Update modal. |
+| `email` | Your login email address. Displayed in the profile header. |
+
+### Updating your display name and phone number
+
+Tap **Sync Registry** on the profile card to open the Registry Update modal. Enter your display name and phone number, then tap **Update Registry** to save.
+
+## Identity verification
+
+Verification unlocks advanced features including high-sequence security settings and capital settlement access.
+
+<Note>
+Completing identity verification is required before you can enable biometric authentication, two-factor authentication, and login alerts in the Security settings.
+</Note>
+
+### Verification statuses
+
+| Status | Description |
+|---|---|
+| `unverified` | No documents have been submitted. |
+| `pending` | Documents are submitted and under review (2–4 hours). |
+| `verified` | Identity confirmed. Full platform access is active. |
+| `rejected` | Submission was declined. You may re-submit new documents. |
+
+The current status is shown on the profile card. A green indicator means verified; amber means review is pending; red means action is required.
+
+### Verification flow
+
+<Steps>
+  <Step title="Navigate to Identity Hub">
+    From the profile card, tap the **Identity** status tile. This opens the Identity Hub at `/app/profile/verify`.
+  </Step>
+  <Step title="Select a document type">
+    Choose one of the three accepted document protocols:
+
+    - **Identity Card** — National ID or residence card. Requires front and back uploads.
+    - **Passport** — International passport. Requires front upload only.
+    - **Driver License** — Regional driver authorization. Requires front and back uploads.
+  </Step>
+  <Step title="Upload document images">
+    Tap each upload zone to select a photo from your device. Images must be high-resolution with no glare. All data is encrypted in transit and at rest.
+  </Step>
+  <Step title="Submit for review">
+    Tap **Initialize Verification** to submit. Your `verification_status` is set to `pending` and your uploaded document URLs are stored on your profile (`verification_front_url`, `verification_back_url`, `verification_doc_type`).
+  </Step>
+  <Step title="Await confirmation">
+    The compliance team reviews submissions within 2–4 hours. Once approved, your status changes to `verified` automatically.
+  </Step>
+</Steps>
+
+## Institutional Certificate
+
+Users who reach higher account levels earn an **Agent Certification** — a downloadable institutional certificate that serves as authorized proof of performance on the platform.
+
+The certificate is accessible from the **Compliance & Recognition** section of the profile menu at `/app/profile/certificate`. It displays:
+
+- Platform name and registered business address
+- Your username and node protocol ID
+- Issue date and active/valid status
+- An official seal and authorized signature block
+
+Tap **Save High-Fidelity Proof** on the certificate page to download a print-quality PDF via your browser's print dialog.
+
+## Security PIN
+
+The `security_pin` field stores a numeric PIN associated with your account. This PIN is separate from your login password and is used as an additional access control layer within the platform.
+
+<Warning>
+Do not share your security PIN with anyone. Captiv8 support staff will never ask for it.
+</Warning>
+
+## Profile menu sections
+
+The profile page organizes settings into two groups:
+
+**Compliance & Recognition**
+- Agent Certification — Institutional certificate
+- Mission Protocol — About Captiv8
+- User Agreement — Terms and regulatory protocol
+
+**System Configuration**
+- Security & Access — Biometric auth and 2FA
+- Financial Hub — Linked wallet and payout history
+- Communication — Push, email, and SMS alert preferences
+- Platform Knowledge — User guides and FAQ
+- Globalization — Language and currency preferences

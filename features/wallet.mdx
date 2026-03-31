@@ -1,0 +1,89 @@
+---
+title: "Wallet"
+description: "Your Captiv8 wallet — balance types, USDT support, withdrawal address configuration, and links to transaction history."
+---
+
+The Wallet page (`/app/wallet`) gives you a consolidated view of all funds in your account, quick access to deposit and withdrawal flows, and management of your payout destination address.
+
+---
+
+## Balance types
+
+Your account holds three distinct balance figures, each stored on the `Profile` record.
+
+<CardGroup cols={3}>
+  <Card title="wallet_balance" icon="wallet">
+    Your liquid balance, available for running tasks and initiating withdrawals. Displays in red if negative (deficit state).
+  </Card>
+  <Card title="freeze_balance" icon="lock">
+    Funds locked in clearance. This balance increases when you accept a Bundle Package and decreases once the bundle settles. Labeled **In Clearance** in the UI.
+  </Card>
+  <Card title="profit" icon="trending-up">
+    Total commission earned in the current daily session. Resets with the daily task counter. Labeled **Today's Profit** in the UI.
+  </Card>
+</CardGroup>
+
+The wallet overview header displays `wallet_balance` as the primary total, with `profit` and `referral_earned` shown as secondary stats alongside your total `completed_count`.
+
+<Note>
+  `freeze_balance` funds are not spendable until the corresponding bundle task clears. They are excluded from the available balance used for task and withdrawal eligibility checks.
+</Note>
+
+---
+
+## Supported currency
+
+Captiv8 wallets operate exclusively in **USDT** (Tether). All balances, commissions, deposits, and withdrawals are denominated in USDT. The currency label is displayed next to your balance figure on the wallet header.
+
+---
+
+## Withdrawal address
+
+Before initiating a withdrawal, you must link a USDT payout address to your account. Two fields on the `Profile` record control this:
+
+| Field | Description |
+|---|---|
+| `withdrawal_wallet_address` | Your USDT wallet address for receiving payouts |
+| `wallet_network` | The blockchain network for the address (e.g. TRC-20, ERC-20) |
+
+Navigate to **Linked Wallet** (`/app/profile/wallet`) from the Infrastructure Hub section of the wallet page to set or update these fields. The status indicator shows **Active** when an address is configured, or **Unbound** when none is set.
+
+<Warning>
+  Always verify your withdrawal address and network before submitting a payout request. Funds sent to an incorrect address or wrong network cannot be recovered.
+</Warning>
+
+---
+
+## Deposits and withdrawals
+
+Two prominent action cards on the wallet page route you to the transaction flows:
+
+<CardGroup cols={2}>
+  <Card title="Inject Funds" icon="arrow-down-left" href="/transactions/deposits">
+    Deposit USDT into your account to meet the minimum balance for your membership level and run tasks.
+  </Card>
+  <Card title="Initiate Payout" icon="arrow-up-right" href="/transactions/withdrawals">
+    Withdraw available funds to your linked USDT wallet address.
+  </Card>
+</CardGroup>
+
+---
+
+## Infrastructure Hub
+
+The Infrastructure Hub section provides two quick links:
+
+| Link | Destination | Purpose |
+|---|---|---|
+| **Linked Wallet** | `/app/profile/wallet` | Add or update your withdrawal address and network |
+| **Payout History** | `/app/record` | Review all past transactions and settlement records |
+
+---
+
+## Referral bonus
+
+Your total referral earnings are visible on the wallet page as the **Bonus** stat. This figure corresponds to `referral_earned` on your profile and accumulates as referred users complete tasks. Referral bonuses are added directly to your `wallet_balance`.
+
+<Tip>
+  To view your referral link and track recruited peers, visit the Invite page at `/app/invite`.
+</Tip>

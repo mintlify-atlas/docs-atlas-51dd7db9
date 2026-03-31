@@ -1,0 +1,65 @@
+---
+title: "Referral Program"
+description: "Earn passive commission by inviting other users to Captiv8 with your unique referral code."
+---
+
+Every Captiv8 account is assigned a unique `referral_code`. When someone signs up using your code, they become a referred user and you earn a commission percentage whenever they complete tasks on the platform.
+
+## How referral earnings work
+
+Referred users are linked to your account permanently via the `referred_by` field on their profile. Each time a referred user earns a task commission, a percentage of that amount is credited to your `referral_earned` balance. Your `referred_users_count` increments for each user who registers with your code.
+
+The commission rate is determined by your current account level. Higher levels unlock higher referral commission rates.
+
+## How to start earning referral income
+
+<Steps>
+  <Step title="Find your referral code">
+    Navigate to `/app/invite` (Expansion page) or view your code directly on the Profile page in the Identity Link card. Your code is derived from your `referral_code` field on your profile.
+  </Step>
+  <Step title="Copy your invite link">
+    On the Expansion page, tap the copy button next to **Secure Invite Link**. The full link has the format:
+
+    ```text
+    https://your-domain.com/auth/sign-up?ref=YOUR_CODE
+    ```
+
+    You can also copy the code alone and share it separately.
+  </Step>
+  <Step title="Share with others">
+    Send the link or code to anyone you want to invite. When they register using your link, they are automatically linked to your account as a referred user.
+  </Step>
+  <Step title="Earn as they complete tasks">
+    Once your referred users begin completing tasks, your `referral_earned` balance grows automatically. You do not need to take any action — earnings accumulate passively.
+  </Step>
+</Steps>
+
+## Referral dashboard
+
+The Expansion page (`/app/invite`) shows a live snapshot of your referral performance:
+
+<CardGroup cols={2}>
+  <Card title="Active Peers" icon="users">
+    The total number of users who have registered using your referral code. Backed by the `referred_users_count` field on your profile.
+  </Card>
+  <Card title="Yield Bonus" icon="trending-up">
+    Your cumulative referral earnings in USD. Backed by the `referral_earned` field on your profile. This value only increases — it is a lifetime total, not a withdrawable balance on its own.
+  </Card>
+</CardGroup>
+
+## Commission structure
+
+| Factor | Detail |
+|---|---|
+| Trigger | A referred user completes a task and earns a commission |
+| Rate | Set platform-wide by the admin (`referral_commission_l1`, `referral_commission_l2`, `referral_commission_l3` in Platform Settings) |
+| Accumulation | Added to your `referral_earned` field automatically |
+| Visibility | Displayed in real time on the Expansion page and the profile card |
+
+<Note>
+  Referral commission rates are configured globally by the platform admin under **Platform Settings → Financial Parameters**. They are separate from the task yield rate (`commission_rate`) on your membership level.
+</Note>
+
+<Note>
+Your referral code is unique and permanent. It cannot be changed after account creation. If your profile is still loading, the code will display as "SYNCHRONIZING…" until your session is fully initialized.
+</Note>

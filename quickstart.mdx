@@ -1,80 +1,98 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Create your account, deposit funds, and complete your first task in under 10 minutes."
 ---
 
-## Get started in three steps
+This guide walks you through everything you need to get started on Captiv8: from creating your account to earning your first commission and withdrawing your balance.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Create your account">
+    Navigate to the **Sign Up** page (`/auth/sign-up`) to register.
 
-### Step 1: Set up your local environment
+    Registration is a two-step form:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    1. **Security** — Enter your password (minimum 6 characters) and confirm it. An email address is optional; if you omit it, the platform assigns an internal identifier. Enter a referral code if you have one (4 digits).
+    2. **Profile** — Choose a username, add your phone number, and set a 6-digit withdrawal PIN. You will need this PIN every time you request a withdrawal, so store it securely.
 
-### Step 2: Deploy your changes
+    <Note>
+      If you register with an email address, you will receive a verification email before you can access the platform. If you register without one, you are logged in immediately and redirected to `/app`.
+    </Note>
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+  <Step title="Verify your email (email registration only)">
+    After submitting the sign-up form with an email address, check your inbox for a confirmation message from Captiv8.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    Click the verification link in the email. You will be taken to `/auth/verify`, where the platform confirms your identity. Once verification succeeds, click **Enter Dashboard** to continue to `/app`.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Note>
+      Verification links expire. If your link no longer works, return to the login page and contact support to request a new one.
+    </Note>
+  </Step>
 
-### Step 3: Go live
+  <Step title="Deposit funds">
+    Navigate to the **Deposit** page from your dashboard.
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    To deposit:
+
+    1. Select a network: **TRC20**, **USDC**, **ETH**, or **BTC**.
+    2. Choose a deposit amount from the preset options ($30, $50, $100, $300, $500, $1,000, $3,000, $5,000) or enter a custom amount.
+    3. Send the exact amount in crypto to the wallet address shown (or scan the QR code).
+    4. Upload a screenshot of your payment as proof of transfer (max 5 MB; JPG, PNG, or WEBP).
+    5. Submit the deposit request.
+
+    Deposits are reviewed and credited within **10–30 minutes**. You can track the status in your [Transaction Records](/transactions/records).
+
+    <Warning>
+      Make sure the network you select (e.g., TRC20) matches the network your sending wallet uses. Sending funds on the wrong network may result in permanent loss of funds.
+    </Warning>
+
+    <Note>
+      The minimum deposit required to unlock tasks is equal to the **activation requirement for your membership level**. Level 1 requires $100, Level 2 requires $500, and Level 3 requires $1,500. See the full schedule in [Membership Levels](/features/levels).
+    </Note>
+  </Step>
+
+  <Step title="Complete your first task">
+    Once your deposit is confirmed, navigate to the **Task Center** from your dashboard.
+
+    Tasks are matched to your account automatically based on your membership level. Each task represents a product validation action. Complete the task as instructed on screen.
+
+    When you submit a task, the commission (yield) for that task is added to your balance immediately. The commission rate depends on your membership level — higher levels earn a higher yield percentage per task.
+
+    <Tip>
+      Complete your full daily task allocation each day to maximize earnings. Your level determines how many tasks you can complete per session.
+    </Tip>
+  </Step>
+
+  <Step title="Withdraw your earnings">
+    When you are ready to withdraw, navigate to the **Withdraw** page from your dashboard.
+
+    You will need to:
+
+    1. Enter the amount you want to withdraw.
+    2. Provide your crypto wallet address for the selected network.
+    3. Enter your 6-digit withdrawal PIN to authorize the request.
+
+    Withdrawal requests are processed by the platform team. You can monitor the status in your [Transaction Records](/transactions/records).
+
+    <Note>
+      Keep your withdrawal PIN private. It is separate from your login password and is required for every withdrawal request.
+    </Note>
+  </Step>
+</Steps>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Membership levels" icon="trophy" href="/features/levels">
+    Upgrade your level to unlock higher commission rates and more daily tasks.
+  </Card>
+  <Card title="Deposits" icon="arrow-down-to-line" href="/transactions/deposits">
+    Learn more about supported networks and deposit processing times.
+  </Card>
+  <Card title="Task center" icon="bolt" href="/features/tasks">
+    Understand how tasks are matched and how daily allocations work.
+  </Card>
+  <Card title="Withdrawals" icon="arrow-up-from-line" href="/transactions/withdrawals">
+    Review withdrawal requirements and processing details.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

@@ -1,0 +1,70 @@
+---
+title: "Withdrawal Management"
+description: "How to review, verify, and approve or reject user withdrawal requests."
+---
+
+The withdrawals page is at `/admin/withdrawals`. It displays all transactions of type `withdrawal` from the `transactions` table, ordered by creation date (newest first).
+
+## Withdrawal statuses
+
+| Status | Meaning |
+|---|---|
+| `pending` | User has submitted a payout request; funds are reserved from their balance |
+| `approved` | Admin has confirmed the on-chain transfer and marked the withdrawal as processed |
+| `rejected` | Admin has rejected the request; reserved funds are refunded to the user's balance |
+
+Use the status filter tabs at the top of the page to view All, Pending, Approved, or Rejected withdrawals.
+
+## What admins see
+
+Each row in the table shows:
+
+- **Timestamp / ID** — the submission time and an outgoing reference number (e.g. `OUT-000007`)
+- **Beneficiary & Destination** — the username and, critically, the **wallet address** and **network** the user registered for withdrawals
+- **Amount** — the requested withdrawal amount in USD
+- **Status** — current status badge (pending pulses to draw attention)
+- **Approval Cycle** — Approve (checkmark) and Reject (X) action buttons, shown only for pending withdrawals
+
+## Wallet address and network
+
+The destination wallet address is read from the transaction record or from `profile.withdrawal_wallet_address`. The network (e.g. TRC20, ERC20) is stored in `profile.wallet_network`.
+
+Both are displayed prominently in the table row to allow verification before sending funds.
+
+<Warning>
+  Always copy the wallet address directly from the table and paste it into your transfer tool. Do not retype it manually. A single incorrect character will result in irreversible loss of funds. Verify the network matches the address format before initiating the transfer.
+</Warning>
+
+## Approval flow
+
+<Steps>
+  <Step title="Filter to pending withdrawals">
+    Click the **Pending** tab to show only withdrawal requests awaiting action.
+  </Step>
+  <Step title="Verify the destination wallet">
+    Check the wallet address and network in the "Beneficiary & Destination" column. Confirm the address is valid for the specified network.
+  </Step>
+  <Step title="Send the funds externally">
+    Using your platform's treasury wallet, initiate the on-chain transfer of the exact amount shown to the destination address on the correct network. Wait for confirmation.
+  </Step>
+  <Step title="Approve in the admin panel">
+    Once the transfer is confirmed on-chain, click the green **checkmark** button in the "Approval Cycle" column. This calls the Supabase RPC `handle_withdrawal_action` with `p_status: 'approved'`, marking the transaction as complete.
+  </Step>
+  <Step title="Confirm the outcome">
+    A success toast confirms the withdrawal is marked as processed. The row action buttons are replaced with "Disbursed."
+  </Step>
+</Steps>
+
+## Rejecting a withdrawal
+
+If you reject a withdrawal request, the reserved funds are refunded to the user's `wallet_balance` by the `handle_withdrawal_action` RPC. The user receives a toast notification in the app informing them the request was rejected.
+
+Use rejection when:
+
+- The wallet address is invalid or unset
+- The user is under investigation
+- Insufficient liquidity to process the request at this time
+
+<Note>
+  After rejecting, consider sending the user a notification via [Notify Users](/admin/notifications) explaining the reason, so they can correct the issue and resubmit.
+</Note>

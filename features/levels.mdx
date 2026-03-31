@@ -1,0 +1,108 @@
+---
+title: "Membership Levels"
+description: "Captiv8's five membership tiers — minimum deposits, yield rates, task capacities, and how to upgrade your node."
+---
+
+Captiv8 uses a tiered membership system (called **Verified Nodes** or **VIP Map** in the UI) to control how much you can earn per task and how many tasks you can run each day. Your active tier is stored as `level_id` on your profile and determines the `Level` record applied to all task and balance calculations.
+
+---
+
+## Level data structure
+
+Each level is defined by the following fields in the `Level` type:
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `number` | Unique tier identifier (1–5) |
+| `name` | `string` | Display name shown in the UI (e.g. "Junior Level") |
+| `price` | `number` | Minimum wallet balance required to activate and run tasks at this tier |
+| `commission_rate` | `number` | Decimal yield rate applied per completed task (e.g. `0.005` = 0.5%) |
+| `tasks_per_set` | `number` | Maximum tasks available in a single set |
+| `sets_per_day` | `number` | Number of sets you can complete per day |
+| `description` | `string` | Short text description of the tier |
+| `badge_color` | `string` | Color token used to render the tier badge |
+
+---
+
+## Tier comparison
+
+| Level | Name | Min. Deposit | Yield Rate | Tasks / Set | Sets / Day |
+|---|---|---|---|---|---|
+| 1 | Junior Node Agent | $100 | configurable | configurable | 3 |
+| 2 | Associate Node Agent | $500 | configurable | configurable | 3 |
+| 3 | Senior Node Agent | $1,000 | configurable | configurable | 3 |
+| 4 | Elite Node Agent | $1,500 | configurable | configurable | 3 |
+| 5 | Ultimate Node Agent | $5,000 | configurable | configurable | 3 |
+
+<Note>
+  `commission_rate`, `tasks_per_set`, and `sets_per_day` are set by your platform administrator and may vary. The minimum deposit thresholds above are the values hardcoded in the dashboard UI for tier card display. The authoritative `price` value for balance checks comes from the `levels` table in the database.
+</Note>
+
+---
+
+## Commission rate
+
+`commission_rate` is a decimal multiplier applied to the cost amount of each completed task:
+
+```
+commission_earned = task_cost × commission_rate
+```
+
+For example, a task with a $200 cost amount at a 0.5% yield rate earns:
+
+```
+$200 × 0.005 = $1.00
+```
+
+The earned amount is added to your `profit` (today's total) and your `wallet_balance` simultaneously. The yield rate for your current tier is displayed as a percentage on both the Dashboard and the Task Center header.
+
+---
+
+## Tasks per set and sets per day
+
+`tasks_per_set` controls how many individual task completions are required before a set is locked. `sets_per_day` controls how many sets you can run within a 24-hour window.
+
+Your effective limits may differ from the level defaults if an admin has assigned overrides:
+
+| Source | Field |
+|---|---|
+| Level default | `level.tasks_per_set`, `level.sets_per_day` |
+| Admin override | `profile.tasks_per_set_override`, `profile.sets_per_day_override` |
+
+If an override is set on your profile, it takes precedence over the level value.
+
+---
+
+## Upgrading your tier
+
+To upgrade to a higher level:
+
+<Steps>
+  <Step title="Check the minimum deposit">
+    Review the tier table above to find the minimum deposit for your target level.
+  </Step>
+  <Step title="Deposit the required amount">
+    Navigate to **Deposit** (`/app/deposit`) and fund your wallet to meet or exceed the target level's `price` threshold.
+  </Step>
+  <Step title="Contact support">
+    Navigate to **Support** (`/app/support`) and request a tier upgrade. The support team will verify your balance and update your `level_id` manually.
+  </Step>
+</Steps>
+
+<Warning>
+  Simply depositing funds does not automatically upgrade your level. You must contact support after depositing to have your tier updated.
+</Warning>
+
+---
+
+## Current level display
+
+Your active level is visible in several places across the platform:
+
+- **Dashboard** — Verified Nodes section shows your tier as "Operational" (cyan button)
+- **Task Center** — Header displays `Level N: <name>` and the current yield rate
+- **Levels page** (`/app/levels`) — Your active tier shows a **Node Synchronized** (green) button; lower tiers show **Verified Access** (white); higher tiers show **Authorize Node** (muted)
+
+<Tip>
+  You can view the full tier map at any time by navigating to `/app/levels` from the bottom navigation bar.
+</Tip>

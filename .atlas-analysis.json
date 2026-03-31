@@ -1,0 +1,104 @@
+{
+  "projectType": "saas",
+  "projectName": "Captiv8",
+  "projectDescription": "A full-stack task-based marketplace optimization platform with wallet management, tiered memberships, referral systems, and a real-time task engine powered by Next.js and Supabase.",
+  "theme": "luma",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/dashboard",
+              "features/tasks",
+              "features/wallet",
+              "features/levels"
+            ]
+          },
+          {
+            "group": "Transactions",
+            "pages": [
+              "transactions/deposits",
+              "transactions/withdrawals",
+              "transactions/records"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "account/profile",
+              "account/referrals",
+              "account/notifications",
+              "account/settings"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Admin Guide",
+        "groups": [
+          {
+            "group": "Administration",
+            "pages": [
+              "admin/overview",
+              "admin/users",
+              "admin/tasks",
+              "admin/levels"
+            ]
+          },
+          {
+            "group": "Financial Management",
+            "pages": [
+              "admin/deposits",
+              "admin/withdrawals",
+              "admin/bundles"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "admin/settings",
+              "admin/notifications"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Task-based optimization engine with animated neural matching interface",
+    "Tiered membership system (Level 1-5+) with configurable yield rates and task quotas",
+    "Integrated wallet with deposit, withdrawal, freeze balance, and profit tracking",
+    "Referral network with commission earning and peer tracking",
+    "Bundle package system for premium task allocations",
+    "Real-time activity feed and notification center",
+    "Multi-language and multi-currency support",
+    "Identity verification system with document upload",
+    "Admin panel for full user, task, and transaction management"
+  ],
+  "publicApiSurface": [
+    "POST /api/auth/* — Authentication endpoints (login, sign-up, verify)",
+    "GET /api/profile — Fetch authenticated user profile",
+    "GET /api/tasks — Fetch available task items",
+    "POST /api/tasks/complete — Complete a task (calls complete_user_task RPC)",
+    "GET /api/transactions — Fetch user transaction history",
+    "POST /api/transactions/deposit — Submit deposit request",
+    "POST /api/transactions/withdraw — Submit withdrawal request",
+    "GET /api/product-pool — Fetch product pool items",
+    "POST /api/admin/assign-bundle — Assign bundle package to user (admin)",
+    "GET /api/admin/* — Admin management endpoints (users, deposits, withdrawals, levels, tasks)"
+  ]
+}

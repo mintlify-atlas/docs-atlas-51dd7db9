@@ -1,0 +1,93 @@
+---
+title: "Account Settings"
+description: "Configure your language, display currency, withdrawal wallet, and withdrawal password from the account settings pages."
+---
+
+Account settings are spread across two sections of the Profile menu: **Globalization** for regional preferences, and **Financial Hub** for wallet and withdrawal configuration.
+
+## Language preference
+
+Navigate to `/app/profile/globalization` to change your display language. The selected language is stored in the `language` field on your profile and persisted in `localStorage` under the key `language`.
+
+The `LanguageContext` provides translated strings to every page using the `t(key)` helper. The UI falls back to English if a translation key is missing.
+
+**Supported languages:**
+
+| Code | Language |
+|---|---|
+| `en` | English (US) |
+| `es` | Español |
+| `fr` | Français |
+| `de` | Deutsch |
+| `it` | Italiano |
+| `pt` | Português |
+| `ru` | Русский |
+| `zh` | 中文 |
+| `ja` | 日本語 |
+| `ko` | 한국어 |
+| `ar` | العربية |
+| `tr` | Türkçe |
+| `gh` | Ghanaian |
+
+Tap any language in the list to apply it immediately. The change takes effect across the entire app without a page reload.
+
+## Currency preference
+
+On the same Globalization page, scroll to the **Monetary Unit** section to select your display currency. The selected code is stored in the `currency` field on your profile and persisted in `localStorage` under the key `currency`.
+
+The `CurrencyContext` converts all USD-denominated values to your selected currency using fixed exchange rates before displaying them.
+
+**Supported currencies:**
+
+| Code | Name | Symbol |
+|---|---|---|
+| `USD` | US Dollar | $ |
+| `EUR` | Euro | € |
+| `GBP` | British Pound | £ |
+| `JPY` | Japanese Yen | ¥ |
+| `CAD` | Canadian Dollar | $ |
+| `CHF` | Swiss Franc | Fr |
+| `AUD` | Australian Dollar | A$ |
+| `SGD` | Singapore Dollar | S$ |
+| `AED` | UAE Dirham | Dh |
+| `ZAR` | South African Rand | R |
+| `BRL` | Brazilian Real | R$ |
+| `GHC` | Ghana Cedi | GH₵ |
+| `BTC` | Bitcoin | ₿ |
+
+Currency changes apply immediately and are saved to your profile automatically.
+
+## Withdrawal wallet address
+
+Your payout wallet is configured in two places:
+
+- **`/app/profile/wallet`** — Primary wallet binding. Supports USDT-TRC20, USDC (ERC20), ETH, and BTC networks. The address is stored in `wallet_address` and the selected network in `wallet_network`.
+- **`/app/profile/financial`** — Settlement node binding. Stores the withdrawal address in `withdrawal_wallet_address`. This is the address used when you submit a withdrawal request. Only USDT-TRC20 (TRC20) is shown on this page.
+
+<Note>
+Changes to your withdrawal wallet address take effect immediately. Verify the address and network carefully before saving — withdrawals sent to an incorrect address are irreversible.
+</Note>
+
+### Address format requirements
+
+| Network | Format |
+|---|---|
+| USDT-TRC20 | Starts with `T`, 34 characters |
+| USDC / ETH (ERC20) | Starts with `0x`, 42 characters |
+| BTC | Standard Bitcoin address (P2PKH, P2SH, or Bech32) |
+
+The app validates the address format on the client before saving. A mismatched network and address format will return an error.
+
+## Withdrawal password
+
+The `withdrawal_password` field is a separate credential from your login password. It is required when submitting a withdrawal request and provides an additional authorization layer for outbound fund movements.
+
+<Warning>
+Keep your withdrawal password secure and do not reuse your login password. Captiv8 staff will never ask for your withdrawal password.
+</Warning>
+
+## Notifications toggle
+
+The `notifications_enabled` field on your profile enables or disables in-app system notifications. It is controlled from the Communication settings at `/app/profile/communication`.
+
+Toggle individual channels — push, email, SMS, and social — independently from the same page. Critical security alerts are always delivered regardless of this setting.

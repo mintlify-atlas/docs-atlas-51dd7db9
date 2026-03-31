@@ -1,0 +1,76 @@
+---
+title: "Withdrawals"
+description: "Request a payout from your Captiv8 wallet balance to an external crypto address."
+---
+
+Withdrawals move USDT from your `wallet_balance` to an external wallet address you specify. Like deposits, withdrawals are subject to admin approval before funds are dispatched.
+
+## Before you withdraw
+
+- Your `wallet_balance` must be at or above the minimum withdrawal amount of **$30 USDT**.
+- Funds sitting in `freeze_balance` (capital locked in active bundle packages) cannot be withdrawn until those bundles are cleared and the balance is unfrozen.
+- Your profile must have a `withdrawal_password` set. This PIN is required to authorise every withdrawal request.
+
+<Warning>
+  Double-check your destination wallet address and the selected network before submitting. Withdrawals are processed by an on-chain transaction and **cannot be reversed** once dispatched. Sending to an address on the wrong network will result in permanent loss of funds.
+</Warning>
+
+## Withdrawal flow
+
+<Steps>
+  <Step title="Navigate to the withdrawal page">
+    Open the app and go to `/app/withdraw`. Your current available balance is displayed at the top of the page.
+  </Step>
+
+  <Step title="Enter the withdrawal amount">
+    Type the amount you want to withdraw. The minimum is **$30 USDT**. You can tap **Set Maximum** to pre-fill your full available balance.
+  </Step>
+
+  <Step title="Select the settlement network">
+    Choose the network that matches your destination wallet. Available options are `TRC20`, `USDC`, `ETH`, and `BTC`.
+  </Step>
+
+  <Step title="Enter your destination wallet address">
+    Paste the full address of the external wallet you want to receive funds. If you have previously saved a withdrawal address on your profile (`withdrawal_wallet_address`), it is pre-filled automatically.
+  </Step>
+
+  <Step title="Enter your withdrawal security PIN">
+    Enter your 6-digit withdrawal PIN. This is the value stored in the `withdrawal_password` field on your profile. The request is blocked if the PIN does not match.
+
+    <Note>
+      If you have not yet set a withdrawal PIN, contact support through the in-app WhatsApp link to have one configured for your account.
+    </Note>
+  </Step>
+
+  <Step title="Submit the request">
+    Tap **Initiate Payout**. The app calls the `request_withdrawal` RPC function, which creates a transaction record with:
+
+    ```json
+    {
+      "type": "withdrawal",
+      "status": "pending",
+      "amount": <entered_amount>,
+      "network": "<selected_network>",
+      "description": "Withdrawal to <network>"
+    }
+    ```
+
+    You are redirected to `/app/record` where the entry appears with a **Pending** status.
+  </Step>
+</Steps>
+
+## Approval process
+
+An admin reviews the withdrawal request and either approves or rejects it.
+
+| Status | Meaning |
+|--------|---------|
+| `pending` | Awaiting admin review |
+| `approved` | Funds deducted from `wallet_balance` and dispatched on-chain |
+| `rejected` | Request declined; `wallet_balance` is unchanged |
+
+Settlement is typically finalised within **24 business hours** of submission.
+
+## Freeze balance and withdrawals
+
+The `freeze_balance` field on your profile holds capital that is temporarily locked while bundle packages are being processed. This amount is **not** included in the withdrawable balance shown on the withdrawal page. Once a bundle task is completed and the freeze is released, the corresponding amount moves back into `wallet_balance` and becomes available for withdrawal.

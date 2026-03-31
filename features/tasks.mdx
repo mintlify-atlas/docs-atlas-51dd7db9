@@ -1,0 +1,148 @@
+---
+title: "Task Center"
+description: "How the Captiv8 neural matching engine works — task sets, the spin flow, bundle packages, balance requirements, and locked-state handling."
+---
+
+The Task Center (`/app/tasks`) is where you generate commission. Each session matches you with a product item through the neural matching engine. Submitting the match earns a commission calculated from your level's yield rate applied to the item's cost.
+
+---
+
+## Neural matching engine
+
+The Task Center displays a **5 × 5 product grid** (24 product tiles + 1 central START button at position index 12). When you press START, the engine:
+
+1. Rapidly cycles a highlight across all 24 tiles to simulate a market scan.
+2. Simultaneously fetches your latest profile data from Supabase in the background to check for any admin-assigned bundle package.
+3. After ~650 ms the animation stops, one tile is highlighted, and a task modal opens.
+
+The status line above the grid narrates each phase:
+
+| Status text | Meaning |
+|---|---|
+| `READY TO MATCH` | Idle, waiting for you to press START |
+| `INITIATING NEURAL LINK...` | Animation started |
+| `ANALYZING MARKET VECTORS - MATCH N...` | Scanning, N = current task number in the set |
+| `IDENTIFYING OPTIMAL MATCH...` | Mid-animation |
+| `STABILIZING DATA NODE...` | Late animation |
+| `FINALIZING ALLOCATION...` | Final animation frame |
+| `MATCH SECURED` | Item selected, modal opening |
+
+---
+
+## Task completion flow
+
+<Steps>
+  <Step title="Press START">
+    Tap the white START button in the center of the 5 × 5 grid. The engine validates your balance and set state before spinning.
+  </Step>
+  <Step title="Spin animation">
+    The grid cycles highlighted tiles rapidly. The status line updates through the scan phases. This takes approximately 650 ms.
+  </Step>
+  <Step title="Item highlighted">
+    The animation stops on a single tile, which scales up and shows a shield checkmark overlay. The matched product is your assignment for this task.
+  </Step>
+  <Step title="Modal appears">
+    An item detail modal opens showing the product image, title, category, cost amount, and your expected commission (`cost × commission_rate`). Review the details.
+  </Step>
+  <Step title="Submit to earn">
+    Tap **Submit** inside the modal. The platform calls the `complete_user_task` RPC function, credits your `profit`, increments `completed_count`, and dismisses the modal with a success toast showing your earned amount.
+  </Step>
+</Steps>
+
+---
+
+## Task sets and daily limits
+
+Tasks are organized into sets. Each set has a fixed number of tasks, and you are allotted a fixed number of sets per day.
+
+| Parameter | Default | Override source |
+|---|---|---|
+| Tasks per set | `40` | `profile.tasks_per_set_override` or `level.tasks_per_set` |
+| Sets per day | `3` | `profile.sets_per_day_override` or `level.sets_per_day` |
+
+Your progress within the current set is tracked with:
+
+```
+completedInSet = completed_count % tasks_per_set
+```
+
+The progress bar on the task header fills as you complete tasks within the current set. When `completedInSet` reaches `tasks_per_set`, the set is considered complete.
+
+<Note>
+  Your daily task counter resets at midnight based on the `last_reset_at` timestamp stored on your profile. Previously matched items are excluded from the grid until after the reset.
+</Note>
+
+---
+
+## Locked state
+
+<Warning>
+  When a task set is complete, the START button changes to a **LOCKED** state and cannot be pressed. You must either contact support to advance to the next set, or wait until the next daily reset.
+</Warning>
+
+Two locked scenarios exist:
+
+**Set complete, more sets available**
+
+The status reads: `SEQUENCE N CONCLUDED. CONTACT SUPPORT.`
+
+A completion modal appears showing your accumulated profit for the set and a **Contact Support to Advance** button that links to `/app/support`.
+
+**All daily sets complete**
+
+The status reads: `DAILY THRESHOLD REACHED`
+
+The completion modal shows: "Daily Optimization Complete — Institutional Efficiency Peak Reached". No further tasks can be run until the daily reset.
+
+---
+
+## Bundle Package
+
+A Bundle Package is a special task type assigned by an admin to a specific task-number within your set. When the neural engine lands on that task number, the standard item modal is replaced by the Bundle Package modal.
+
+A bundle has the following properties:
+
+| Field | Description |
+|---|---|
+| `shortageAmount` | The additional deposit required to unlock the bundle |
+| `totalAmount` | Total funds deducted from your balance on acceptance |
+| `bonusAmount` | Extra commission credited to your `profit` on completion |
+| `expiresIn` | Seconds until the bundle offer expires |
+
+<Warning>
+  Accepting a bundle deducts `totalAmount` from your `wallet_balance` and moves those funds into `freeze_balance` (clearance). The task is recorded as `pending` and you are redirected to `/app/record` to monitor its settlement. Your funds are returned plus `bonusAmount` once the bundle clears.
+</Warning>
+
+If you accept the bundle:
+
+1. A `pending` task record is created in `user_tasks`.
+2. Your balance is deducted and the bundle amount is frozen.
+3. You are redirected to `/app/record?filter=pending`.
+
+If you decline the bundle, no changes are made and you can continue with the next task.
+
+---
+
+## Minimum balance requirement
+
+Before the spin animation begins, the engine checks that your `wallet_balance` meets your level's minimum threshold.
+
+```
+wallet_balance >= level.price
+```
+
+If the balance is below this threshold, a **Low Allocation** modal appears with a **Recharge Node** button linking to `/app/deposit`.
+
+<Warning>
+  If your wallet balance is negative (deficit state), the platform redirects you to `/app/record?filter=pending` immediately. You must resolve any pending bundle allocations before resuming tasks.
+</Warning>
+
+---
+
+## Pending record redirect
+
+If you have a task with `status: 'pending'` in `user_tasks`, pressing START redirects you to `/app/record?filter=pending` instead of starting a new spin. The button label changes from **START** to **CONTINUE** when a pending record is detected.
+
+<Tip>
+  A pending record means a bundle allocation is awaiting clearance. Navigate to `/app/record` to review its status or contact support to expedite settlement.
+</Tip>

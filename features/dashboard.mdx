@@ -1,0 +1,125 @@
+---
+title: "Dashboard"
+description: "The Captiv8 main hub — your agent profile, live balance metrics, quick-action navigation, membership tiers, and the platform activity feed."
+---
+
+The Dashboard is the first screen you see after logging in. It combines your agent identity, real-time financial metrics, quick navigation shortcuts, membership tier overview, and a live platform activity feed into a single view.
+
+## Agent profile card
+
+The hero section at the top of the dashboard displays your agent identity and core node parameters.
+
+| Field | Description |
+|---|---|
+| Avatar initial | First letter of your username, rendered inside a gradient tile |
+| Username | Your account display name |
+| Node Verified badge | Confirms your account is active on the platform |
+| Agent ID | Your referral code, copyable to clipboard |
+| Start Node button | Deep-links directly to `/app/tasks` to begin a task set |
+
+Below the profile, a sub-metric row shows read-only node parameters derived from your current membership level:
+
+| Label | Source |
+|---|---|
+| **Yield Rate** | `level.commission_rate × 100` (e.g. `0.5%`) |
+| **Execution** | Fixed at `1x NODE` |
+| **Capacity** | `level.tasks_per_set` units per set |
+| **Cycles** | Fixed at `3 Daily` |
+
+---
+
+## Balance stats
+
+Four stat cards sit below the profile card and reflect your current financial state.
+
+### Available Registry
+
+Displays `wallet_balance` — the liquid funds in your account available for running tasks and making withdrawals. A negative value renders in red and triggers a deficit warning.
+
+### Cycle Profit
+
+Displays `profit` — the total commission you have earned during the current day's task sessions. A progress bar beneath the figure animates to indicate activity.
+
+### Referral Node
+
+Displays two combined data points:
+
+- **`referral_earned`** — total USDT earned from referral commissions, shown as the primary dollar figure
+- **`referred_users_count`** — number of peers you have recruited, shown as "N Synchronized Peers"
+
+The card also shows a "Live Audit Active" indicator that pulses continuously.
+
+### Unit Cycles
+
+Displays your progress through the current task set:
+
+```
+completed_count % tasks_per_set  /  tasks_per_set
+```
+
+A gradient progress bar fills left-to-right as tasks are completed. The denominator is sourced from `tasks_per_set_override` if set by an admin, otherwise from `level.tasks_per_set` (default `40`).
+
+---
+
+## Strategic Hub
+
+The Strategic Hub is a 5-column icon grid giving you one-tap access to the most common platform actions.
+
+<CardGroup cols={2}>
+  <Card title="Deposits" icon="zap" href="/transactions/deposits">
+    Add funds to your wallet balance.
+  </Card>
+  <Card title="Withdrawals" icon="arrow-up-from-line" href="/transactions/withdrawals">
+    Initiate a payout to your withdrawal address.
+  </Card>
+  <Card title="Records" icon="file-lines" href="/transactions/records">
+    View your task and transaction history.
+  </Card>
+  <Card title="Referrals" icon="users" href="/account/referrals">
+    Share your referral link to recruit peers.
+  </Card>
+  <Card title="Wallet" icon="wallet" href="/features/wallet">
+    Full wallet overview with deposit and withdrawal controls.
+  </Card>
+  <Card title="Profile" icon="user" href="/account/profile">
+    Update your profile and download your agent certificate.
+  </Card>
+</CardGroup>
+
+---
+
+## Verified Nodes
+
+The Verified Nodes section renders your platform's membership tiers as expandable cards. By default, only the first two tiers are visible. Tap **VIEW ALL** to expand the full list or **COMPRESS** to collapse it back.
+
+Each tier card shows:
+
+- **Tier name** — e.g. "Junior Level"
+- **Minimum deposit** — the activation threshold for that tier
+- **Yield rate** — `commission_rate × 100`%
+- **Unit capacity** — `tasks_per_set`
+- **Status button** — shows **Operational** (cyan) if your `level_id` is at or above the tier; shows **Restricted** (muted) otherwise
+
+<Note>
+  Tier prices displayed in the dashboard use hardcoded labels (`$100`, `$500`, `$1,000`, `$1,500`, `$5,000`) mapped by `level.id` (1–5). The full tier structure is documented in [Membership Levels](/features/levels).
+</Note>
+
+---
+
+## Activity Feed
+
+The Activity Feed is a floating toast notification at the top-center of the screen. It displays anonymized, simulated platform activity to indicate live network usage.
+
+Each notification shows one of three event types:
+
+| Type | Icon | Example |
+|---|---|---|
+| `earning` | Lightning bolt (green) | `Jack*** just earned $12.40` |
+| `upgrade` | Award badge (amber) | `Noah*** upgraded to VIP 3` |
+| `deposit` | Trending up (purple) | `Emma*** just deposited $500` |
+
+Notifications appear for 6 seconds, then fade out. A new one is generated every 12 seconds. Clicking any notification opens the live support chat.
+
+<Tip>
+  The Activity Feed is purely informational and has no effect on your account balance or task state.
+</Tip>

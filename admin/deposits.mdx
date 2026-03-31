@@ -1,0 +1,54 @@
+---
+title: "Deposit Management"
+description: "How to review and approve or reject incoming deposit requests from users."
+---
+
+The deposits page is at `/admin/deposits`. It displays all transactions of type `deposit` from the `transactions` table, ordered by creation date (newest first).
+
+## Deposit statuses
+
+| Status | Meaning |
+|---|---|
+| `pending` | User has submitted a deposit request; awaiting admin review |
+| `approved` | Admin has approved the deposit; funds have been credited to the user's `wallet_balance` |
+| `rejected` | Admin has rejected the deposit; no balance change occurs |
+
+Use the status filter tabs at the top of the page to view All, Pending, Approved, or Rejected deposits.
+
+## What admins see
+
+Each row in the table shows:
+
+- **Timestamp / ID** — the submission time and a transaction reference number (e.g. `TXN-000012`)
+- **Beneficiary** — the username and current wallet balance of the user
+- **Amount** — the requested deposit amount in USD
+- **Evidence** — a **View Proof** button that opens the `proof_url` in a new tab (the receipt or payment screenshot uploaded by the user); shows "No Evidence" if no file was attached
+- **Status** — current status badge (pending pulses to draw attention)
+- **Verification** — Approve (checkmark) and Reject (X) action buttons, shown only for pending deposits
+
+## Approval flow
+
+<Steps>
+  <Step title="Filter to pending deposits">
+    Click the **Pending** tab to show only deposits awaiting action. Deposits with a pulsing blue badge require immediate review.
+  </Step>
+  <Step title="Review the proof">
+    Click **View Proof** to open the uploaded payment receipt in a new browser tab. Verify the amount matches the deposit request.
+  </Step>
+  <Step title="Approve or reject">
+    Click the **checkmark** button to approve, or the **X** button to reject. Both buttons are disabled while the action is processing to prevent duplicate submissions.
+  </Step>
+  <Step title="Confirm the outcome">
+    A toast notification confirms the result. On approval, the Supabase RPC `handle_deposit_action` is called with `p_status: 'approved'`, which credits the funds to the user's `wallet_balance`. On rejection, the deposit is marked `rejected` and no balance change occurs.
+  </Step>
+</Steps>
+
+## The proof_url field
+
+The `proof_url` column on the `transactions` row stores the URL of the receipt image uploaded by the user at the time of their deposit submission. This is typically a screenshot of a bank transfer, crypto transaction hash page, or payment confirmation.
+
+If no proof was uploaded, the Evidence column shows "No Evidence." You may still approve or reject such deposits at your discretion.
+
+<Note>
+  Once a deposit is approved or rejected, the action buttons are replaced with a "Processed" label. To reverse a processed deposit, you must manually adjust the user's `wallet_balance` from the [User Management](/admin/users) page.
+</Note>
